@@ -1,0 +1,6 @@
+{
+  "name": "English Word Game",
+  "description": "A Hello Kitty styled interactive English vocabulary learning game for 3rd-grade students with multiple competitive mini-games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
