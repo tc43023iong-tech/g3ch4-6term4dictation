@@ -10,6 +10,7 @@ import TugOfWar from "./components/TugOfWar";
 import GooseChase from "./components/GooseChase";
 import DuoXiaoXiaoLe from "./components/DuoXiaoXiaoLe";
 import ClimbLadder from "./components/ClimbLadder";
+import MarioRunParkour from "./components/MarioRunParkour";
 import { Sparkles, BookOpen, Crown, Play, Trophy, HelpCircle } from "lucide-react";
 import marioBanner from "./assets/images/mario_game_banner_1780816602934.png";
 
@@ -27,7 +28,8 @@ type ActiveView =
   | "goose_chase" 
   | "duo_xiaoxiaole" 
   | "climb_ladder_3" 
-  | "climb_ladder_4";
+  | "climb_ladder_4"
+  | "mario_parkour";
 
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>("menu");
@@ -68,6 +70,15 @@ export default function App() {
       emoji: "🪙",
       color: "bg-amber-100 hover:bg-amber-150 border-amber-300 text-amber-700",
       badge: "極速拼字 ⚡"
+    },
+    {
+      id: "mario_parkour",
+      title: "4) Spelling Run 🏃‍♂️",
+      subTitle: "瑪利歐極速英語跑酷",
+      description: "每拼寫正確一個單詞，瑪利歐就可以向前跑動 3 秒！挑戰 6 關，抵達城堡拯救碧姬公主並甜蜜擁抱！",
+      emoji: "🏃‍♂️",
+      color: "bg-sky-100 hover:bg-sky-150 border-sky-300 text-sky-700",
+      badge: "熱門跑酷 🏁"
     },
     {
       id: "word_search",
@@ -303,6 +314,10 @@ export default function App() {
 
           {activeView === "spelling_bee" && (
             <SpellingBee onBack={handleBackToMenu} />
+          )}
+
+          {activeView === "mario_parkour" && (
+            <MarioRunParkour onBack={handleBackToMenu} />
           )}
 
           {activeView === "word_search" && (
